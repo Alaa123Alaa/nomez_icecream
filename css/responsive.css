@@ -1,0 +1,26 @@
+@media (max-width: 991px) {
+  .site-nav {
+    border-radius: 1.5rem;
+  }
+  .site-nav .book-icon {
+    margin-bottom: 0.5rem;
+  }
+}
+@media (max-width: 767px) {
+  .hero__grid,
+  #reviewList {
+    grid-template-columns: 1fr;
+  }
+  .hero {
+    text-align: center;
+  }
+  .hero video {
+    height: 420px;
+  }
+  .scenes {
+    justify-content: center;
+  }
+  .thumbs {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

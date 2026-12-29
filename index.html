@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta name="theme-color" content="#3b2150" />
+    <link rel="preload" href="assets/fonts/young-serif.woff2" as="font" type="font/woff2" crossorigin />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LUNA – A Little Scoop of Happiness</title>
+    <meta
+      name="description"
+      content="LUNA gelato: nine colorful flavors, warm brownies, cookies and waffles, pastel packaging and a peek at how every scoop is made."
+    />
+
+    <link rel="stylesheet" href="css/vendor/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
+  <body>
+    <a class="skip" href="#flavors">Skip to content</a>
+    <header>
+      <nav class="navbar navbar-expand-lg fixed-top site-nav">
+        <div class="container">
+          <a class="navbar-brand brand" href="#home">nömz</a>
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#menu"
+            title="Menu" aria-label="Menu"
+          >
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h11M4 17h16"/></svg>
+          </button>
+          <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav ms-auto">
+              <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+              <li class="nav-item"><a class="nav-link" href="#flavors">Flavours</a></li>
+              <li class="nav-item">
+                <a class="nav-link" href="#treats">Brownies &amp; Cookies</a>
+              </li>
+              <li class="nav-item"><a class="nav-link" href="#trending">Trending</a></li>
+              <li class="nav-item"><a class="nav-link" href="#made">Our Kitchen</a></li>
+              <li class="nav-item"><a class="nav-link" href="#reviews">Reviews</a></li>
+            </ul>
+            <button
+              type="button"
+              class="book-icon ms-lg-3"
+              title="Booking"
+              data-bs-toggle="modal"
+              data-bs-target="#bookingBox"
+            >
+              <span></span>
+            </button>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <section id="home" class="hero">
+      <canvas id="heroBlur" width="36" height="64" aria-hidden="true"></canvas>
+      <div class="container">
+        <div class="hero__grid">
+          <div>
+            <h1 id="heroTitle">Hello, nömz</h1>
+            <p id="heroText">Your sweet spot for warm desserts and cold scoops.</p>
+            <a class="btn btn-scene" href="#flavors">See the flavours</a>
+            <button type="button" class="btn btn-ghost" data-bs-toggle="modal" data-bs-target="#bookingBox">Book a table</button>
+            <div class="scenes">
+              <button type="button" class="pause" id="pauseHero" aria-label="Pause video"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></button>
+              <button type="button" class="scene" data-time="0">Welcome</button>
+              <button type="button" class="scene" data-time="1.8">Inside</button>
+              <button type="button" class="scene" data-time="4.8">Our corner</button>
+              <button type="button" class="scene" data-time="7.3">Brownie</button>
+              <button type="button" class="scene" data-time="15.3">Soft serve</button>
+            </div>
+          </div>
+          <div>
+            <video
+              id="heroVideo"
+              autoplay
+              muted
+              loop
+              playsinline
+              poster="assets/images/posters/profil_change.jpg"
+              src="assets/videos/profil%20_change.mp4"
+            ></video>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="flavors" class="flavors">
+      <div class="container position-relative">
+        <div class="section-head text-center">
+          <p class="eyebrow">Nine flavours, made fresh</p>
+          <h2 id="flavorsTitle">Pick your flavour</h2>
+          <p class="lead-soft">Tap a cup, swipe, or use the arrows.</p>
+        </div>
+
+        <span class="giant" id="giant"></span>
+        <div class="showcase">
+          <button type="button" class="arrow arrow-left" id="prevBtn" title="Previous flavour" aria-label="Previous flavour">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5c-2 3-4.500 5-7 7 2.500 2 5 4 7 7"/></svg>
+          </button>
+          <div class="orbit" id="orbit"><div class="orbit__ring" id="ring"></div></div>
+          <button type="button" class="arrow arrow-right" id="nextBtn" title="Next flavour" aria-label="Next flavour">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5c2 3 4.500 5 7 7-2.500 2-5 4-7 7"/></svg>
+          </button>
+        </div>
+        <div class="pager" id="pager"></div>
+        <div class="flavor-info text-center" id="flavorInfo">
+          <h3 class="flavor-name" id="flavorName">Flavor</h3>
+          <p class="flavor-tagline" id="flavorTagline"></p>
+          <p class="flavor-desc" id="flavorDesc"></p>
+          <div class="tags" id="factsBody"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="treats" class="block bakery">
+      <div class="container text-center">
+        <h2>Brownies and cookies</h2>
+        <p>Fresh from the oven. Hover or tap a card.</p>
+        <div class="treats">
+          <div class="treat" tabindex="0">
+            <video
+              muted
+              loop
+              playsinline
+              preload="none"
+              poster="assets/images/posters/bronez.jpg"
+              src="assets/videos/bronez.mp4"
+            ></video>
+            <div class="treat__info">
+              <h3>Brownie scoop</h3>
+              <p>Warm chocolate brownie with a cold scoop on top.</p>
+            </div>
+            <span class="treat__name">Brownie scoop</span>
+          </div>
+          <div class="treat" tabindex="0">
+            <video
+              muted
+              loop
+              playsinline
+              preload="none"
+              poster="assets/images/posters/brones_2.jpg"
+              src="assets/videos/brones_2.mp4"
+            ></video>
+            <div class="treat__info">
+              <h3>Nutty brownie</h3>
+              <p>Fudgy brownie finished with crunchy nuts.</p>
+            </div>
+            <span class="treat__name">Nutty brownie</span>
+          </div>
+          <div class="treat" tabindex="0">
+            <video
+              muted
+              loop
+              playsinline
+              preload="none"
+              poster="assets/images/posters/cookies.jpg"
+              src="assets/videos/cookies.mp4"
+            ></video>
+            <div class="treat__info">
+              <h3>Warm cookie</h3>
+              <p>Soft in the middle, served fresh and warm.</p>
+            </div>
+            <span class="treat__name">Warm cookie</span>
+          </div>
+          <div class="treat" tabindex="0">
+            <video
+              muted
+              loop
+              playsinline
+              preload="none"
+              poster="assets/images/posters/cookies_2.jpg"
+              src="assets/videos/cookies_2.mp4"
+            ></video>
+            <div class="treat__info">
+              <h3>Cookie drizzle</h3>
+              <p>Golden cookie under a rich sweet drizzle.</p>
+            </div>
+            <span class="treat__name">Cookie drizzle</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="trending" class="block trend">
+      <div class="trend__glow" id="trendGlow"></div>
+      <div class="container text-center">
+        <h2>Trending now</h2>
+        <div class="stage" id="stage">
+          <div class="slide" data-name="Matcha cookie">
+            <video
+              controls
+              muted
+              loop
+              playsinline
+              preload="none"
+              poster="assets/images/posters/trend.jpg"
+              src="assets/videos/trend.mp4"
+            ></video>
+          </div>
+          <div class="slide" data-name="Cookie scoop">
+            <video
+              controls
+              muted
+              loop
+              playsinline
+              preload="none"
+              poster="assets/images/posters/trend_2.jpg"
+              src="assets/videos/trend_2.mp4"
+            ></video>
+          </div>
+          <div class="slide" data-name="Cookie soufflé">
+            <video
+              controls
+              muted
+              loop
+              playsinline
+              preload="none"
+              poster="assets/images/posters/trend_3.jpg"
+              src="assets/videos/trend_3.mp4"
+            ></video>
+          </div>
+        </div>
+        <div class="trend__bar">
+          <button type="button" id="trendPrev" title="Previous video" aria-label="Previous video"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5c-2 3-4.500 5-7 7 2.500 2 5 4 7 7"/></svg></button>
+          <h3 id="trendName"></h3>
+          <button type="button" id="trendNext" title="Next video" aria-label="Next video"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5c2 3 4.500 5 7 7-2.500 2-5 4-7 7"/></svg></button>
+        </div>
+      </div>
+    </section>
+    <section id="made" class="block journey">
+      <div class="container">
+        <h2 class="text-center">From our oven to your box</h2>
+        <div class="journey__wrap">
+          <div class="journey__screen" id="journey">
+            <video
+              class="journey__clip"
+              muted
+              playsinline
+              controls
+              preload="none"
+              poster="assets/images/posters/making.jpg"
+              src="assets/videos/making.mp4"
+            ></video>
+            <video
+              class="journey__clip"
+              muted
+              playsinline
+              controls
+              preload="none"
+              poster="assets/images/posters/bakeg.jpg"
+              src="assets/videos/bakeg.mp4"
+            ></video>
+          </div>
+          <div class="journey__steps">
+            <button type="button" class="step">
+              <span class="step__num">1</span>
+              <span>
+                <span class="step__title">How we make it</span>
+                <span class="step__text">Baked, scooped and topped in front of you.</span>
+              </span>
+              <span class="step__bar"></span>
+            </button>
+            <button type="button" class="step">
+              <span class="step__num">2</span>
+              <span>
+                <span class="step__title">How we pack it</span>
+                <span class="step__text">Packed piece by piece in our purple box.</span>
+              </span>
+              <span class="step__bar"></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="reviews" class="block">
+      <div class="container">
+        <h2 class="text-center">What our customers say</h2>
+        <p class="text-center score" id="score"></p>
+        <div id="reviewList"></div>
+        <form class="review-form" id="reviewForm">
+          <h3>Leave a review</h3>
+          <input
+            class="form-control"
+            id="rvName"
+            placeholder="Your name"
+            title="Your name"
+            maxlength="24"
+            required
+          />
+          <select class="form-select" id="rvRating" title="Rating">
+            <option value="5">5 stars</option>
+            <option value="4">4 stars</option>
+            <option value="3">3 stars</option>
+            <option value="2">2 stars</option>
+            <option value="1">1 star</option>
+          </select>
+          <textarea
+            class="form-control"
+            id="rvText"
+            rows="3"
+            placeholder="Your comment"
+            title="Your comment"
+            maxlength="140"
+            required
+          ></textarea>
+          <button class="btn btn-main" type="submit">Post review</button>
+        </form>
+      </div>
+    </section>
+
+    <div class="modal fade" id="bookingBox" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered booking">
+        <div class="modal-content booking__card">
+          <button type="button" class="booking__close" title="Close" data-bs-dismiss="modal">
+            ×
+          </button>
+          <div class="booking__logo">
+            <img loading="lazy" decoding="async" src="assets/icons/logo.svg" alt="" />
+            <span class="brand">nömz</span>
+          </div>
+          <h2>Book your table</h2>
+          <form id="bookingForm">
+            <input class="booking__wide" type="text" placeholder="Full name" required />
+            <input class="booking__wide" type="tel" placeholder="Phone number" required />
+            <input type="date" title="Date" required />
+            <input type="time" title="Time" required />
+            <input
+              class="booking__wide"
+              type="number"
+              min="1"
+              max="12"
+              placeholder="Guests"
+              required
+            />
+            <select class="booking__wide" title="Branch">
+              <option>Zawiyat Al Dahmani</option>
+              <option>City Mall</option>
+              <option>Ain Zara Mall</option>
+            </select>
+            <textarea class="booking__wide" rows="1" placeholder="Notes"></textarea>
+            <button class="booking__send booking__wide" type="submit">Book now</button>
+            <p class="booking__done booking__wide" id="bookingDone"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+    <footer id="contact" class="footer">
+      <div class="container">
+        <span class="brand">nömz</span>
+        <nav>
+          <span class="footer__title">Branches</span>
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=Zawiyat+Al+Dahmani+Tripoli"
+            target="_blank"
+            rel="noopener"
+          >
+            Zawiyat Al Dahmani
+          </a>
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=City+Mall+Tripoli+Libya"
+            target="_blank"
+            rel="noopener"
+          >
+            City Mall
+          </a>
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=Ain+Zara+Mall+Tripoli"
+            target="_blank"
+            rel="noopener"
+          >
+            Ain Zara Mall
+          </a>
+        </nav>
+        <nav>
+          <a href="tel:+218910000000">091 000 0000</a>
+          <a href="mailto:hello@nomz.ly">hello@nomz.ly</a>
+        </nav>
+        <nav>
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.tiktok.com/" target="_blank" rel="noopener">TikTok</a>
+          <a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a>
+        </nav>
+        <span class="footer__copy">© 2026 nömz</span>
+      </div>
+    </footer>
+    <script src="js/vendor/bootstrap.bundle.min.js"></script>
+    <script src="js/products.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
